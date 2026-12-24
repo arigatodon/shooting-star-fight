@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><body style="margin:0;background:#46406a"><script src="../js/nucleo.js"></script><script src="../js/audio.js"></script><script src="../js/balas.js"></script><script src="../js/personajes.js"></script><script>
+// Muestrario: hoja.html#grande | #poses | #balas
+'use strict';
+const modo = location.hash.slice(1) || 'grande', c = lienzo(1900, 1000), g = c.getContext('2d'); document.body.append(c);
+function pon(ch, x, y, e, est, suelo = true, pal = 0, gesto) { const m = new Muneco(ch, pal); m.x = x; m.y = y; m.e = e; m.estado = est; m.suelo = suelo; m.vx = 300; m.gesto = gesto || (/^a|super/.test(est) ? 'ataque' : est === 'dolor' ? 'dolor' : est === 'gana' ? 'feliz' : 'normal'); m.parp = 9; for (let i = 0; i < 70; i++) m.anima(1 / 60); m.parp = 2; m.dibuja(g); }
+if (modo === 'grande') PERSONAJES.forEach((p, i) => pon(p, 190 + (i % 4) * 480 + (i > 3 ? 220 : 0), i > 3 ? 975 : 470, 2.55, 'presume'));
+if (modo === 'poses') PERSONAJES.forEach((p, j) => ['quieto', 'corre', 'salto', 'agacha', 'dash', 'a1', 'a2', 'a3', 'a4', 'super', 'dolor', 'gana'].forEach((e, i) => pon(p, 80 + i * 158, 138 + j * 142, .82, e, !['salto', 'dash'].includes(e), i % 2)));
+if (modo === 'balas') Object.keys(DIB).forEach((t, i) => { for (let l = 0; l < 2; l++) { const s = spriteBala(t, IRIS[(i + l) % 8], l); g.drawImage(s, 40 + (i % 9) * 200 + l * 90, 40 + (i / 9 | 0) * 160, s.lado * 1.4, s.lado * 1.4); } });
+document.title = 'listo';
+</script>
