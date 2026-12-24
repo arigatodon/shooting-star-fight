@@ -30,4 +30,6 @@ Controles de fábrica (todos se cambian en **Opciones > Controles**, también de
 - `js/escenarios.js` 7 fondos · `js/pelea.js` física, CPU y reglas · `js/pantallas.js` menús, HUD y bucle
 - `tools/simula.py 2,1,1,1` simula peleas CPU contra CPU (repeticiones,nivelA,nivelB,densidad) · `tools/hoja.html#poses` muestrario de personajes
 
+En el celular aparecen controles táctiles (`js/tactil.js`): palanca flotante a la izquierda y botones a la derecha.
+
 Fuente: Bangers (licencia OFL, en `fuentes/`).

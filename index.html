@@ -3,17 +3,43 @@
 <head>
 <meta charset="utf-8">
 <title>Shooting Star Fight</title>
-<meta name="claude:search" content="Juego de pelea 2D en español donde cada botón lanza proyectiles y no hay golpes cuerpo a cuerpo: un cruce entre juego de lucha y bullet hell. Siete personajes dibujados estilo cómic, modo arcade con jefe final, contra la CPU y dos jugadores en el mismo teclado o con mandos. Se esquiva con doble salto y dash entre lluvias de balas de colores.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Juego de pelea 2D en español donde cada botón lanza proyectiles y no hay golpes cuerpo a cuerpo: un cruce entre juego de lucha y bullet hell. Siete personajes dibujados estilo cómic, modo arcade con jefe final, contra la CPU y dos jugadores en el mismo teclado o con mandos, y controles táctiles para el celular. Se esquiva con doble salto y dash entre lluvias de balas de colores.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 @font-face{font-family:Bangers;src:url(fuentes/Bangers-Regular.ttf)}
-html,body{margin:0;height:100%;background:#0e0526;overflow:hidden}
+html,body{margin:0;height:100%;background:#0e0526;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{display:grid;place-items:center}
 canvas{display:block;touch-action:none;outline:0}
+/* controles táctiles: --u es el paso de la rejilla de botones */
+body{--u:clamp(50px,16.5vmin,92px)}
+#tactil{position:fixed;inset:0;touch-action:none;display:none;font-family:Bangers,Impact,sans-serif;color:#fff}
+[data-tactil=pelea] #tactil,[data-tactil=ver] #tactil{display:block}
+[data-tactil=ver] #tactil>:not(.pausa){display:none}
+.b{position:absolute;box-sizing:border-box;width:calc(var(--u)*.93);height:calc(var(--u)*.93);right:calc(max(env(safe-area-inset-right),10px) + var(--c)*var(--u));bottom:calc(max(env(safe-area-inset-bottom),10px) + var(--f)*var(--u));border-radius:50%;border:2.5px solid rgba(255,255,255,.75);background:rgba(36,17,74,.5);display:grid;place-items:center;font-size:calc(var(--u)*.27);text-shadow:0 1px 3px #000}
+.b canvas{width:100%;height:100%;grid-area:1/1}
+.b::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(12,4,32,.68) var(--q,0deg),transparent 0)}
+.b.no{border-color:rgba(255,255,255,.3)}
+.b.on{background:rgba(255,255,255,.5);transform:scale(.92)}
+.arr{background:rgba(75,125,255,.5)}.dash{background:rgba(75,224,75,.42)}
+.lista{background:conic-gradient(#ff3d5a,#ff8a1f,#ffd91f,#4be04b,#26d9e8,#4b7dff,#b44bff,#ff3d5a)}
+.pausa{right:auto;bottom:auto;left:calc(50% - 20px);top:calc(var(--alto,0px) + 13%);width:40px;height:40px;font-size:17px;opacity:.75}
+#palanca{position:absolute;left:calc(max(env(safe-area-inset-left),14px) + var(--u)*1.1);top:calc(100% - max(env(safe-area-inset-bottom),14px) - var(--u)*1.15);width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid rgba(255,255,255,.4);background:rgba(36,17,74,.3);display:grid;place-items:center;opacity:.65}
+#palanca.on{opacity:1}
+#palanca i{width:36%;height:36%;border-radius:50%;background:rgba(255,255,255,.8)}
+.chico{position:fixed;display:none;top:max(env(safe-area-inset-top),8px);width:46px;height:46px;border-radius:50%;border:2.5px solid #fff;background:rgba(36,17,74,.8);color:#fff;font:26px/1 Bangers,Impact,sans-serif;padding:0}
+#atras{left:max(env(safe-area-inset-left),8px)}#llena{right:max(env(safe-area-inset-right),8px)}
+[data-tactil=dentro] #atras,[data-tactil=menu] #llena{display:block}
+#gira{display:none;position:fixed;inset:auto 0 12vh;margin:0;text-align:center;color:#fff;font:24px/1.3 Bangers,Impact,sans-serif}
+@media (orientation:landscape){[data-tactil=pelea]{justify-items:start;padding-left:env(safe-area-inset-left)}[data-tactil=pelea] .pausa{left:calc(100vh*.889 - 20px)}}
+@media (orientation:portrait){body[data-tactil]:not([data-tactil=""]){align-items:start;padding-top:max(env(safe-area-inset-top),60px);box-sizing:border-box}[data-tactil=menu] #gira,[data-tactil=dentro] #gira{display:block}.pausa{top:12px}}
 </style>
 </head>
 <body>
 <canvas id="juego" aria-label="Shooting Star Fight, juego de pelea con proyectiles"></canvas>
+<div id="tactil"><div id="palanca"><i></i></div></div>
+<button class="chico" id="atras" aria-label="Volver">‹</button>
+<button class="chico" id="llena" aria-label="Pantalla completa">⛶</button>
+<p id="gira">Gira el teléfono para jugar en grande</p>
 <script src="js/nucleo.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/balas.js"></script>
@@ -21,6 +47,7 @@ canvas{display:block;touch-action:none;outline:0}
 <script src="js/ataques.js"></script>
 <script src="js/escenarios.js"></script>
 <script src="js/pelea.js"></script>
+<script src="js/tactil.js"></script>
 <script src="js/pantallas.js"></script>
 </body>
 </html>

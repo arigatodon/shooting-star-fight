@@ -92,11 +92,12 @@ function controlVacio() { const c = {}; for (const b of BOTONES) { c[b] = false;
 // Cada jugador tiene un Control: `x` = apretado, `x_` = recién apretado en este paso
 class Control {
   constructor() { this.c = controlVacio(); this.antes = {}; }
-  leer(mapa, mando) {
+  leer(mapa, mando, tactil) {
     const m = mando ? leeMando(mando) : null;
     for (const b of BOTONES) {
       let v = !!(m && m[b]), nuevo = false;
       if (mapa) { if (abajo.has(mapa[b])) v = true; if (recien.has(mapa[b])) v = nuevo = true; }
+      if (tactil) { if (abajo.has('T:' + b)) v = true; if (recien.has('T:' + b)) v = nuevo = true; }
       this.c[b] = v; this.c[b + '_'] = nuevo || (v && !this.antes[b]); this.antes[b] = v;
     }
     return this.c;
